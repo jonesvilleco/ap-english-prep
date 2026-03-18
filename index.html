@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AP English Language & Comp — Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1410;
+  --paper: #f5f0e8;
+  --cream: #ede8dc;
+  --warm: #e8e0d0;
+  --accent: #8b2635;
+  --accent2: #2c5f8a;
+  --gold: #b8860b;
+  --muted: #8a8278;
+  --border: rgba(26,20,16,0.12);
+  --shadow: rgba(26,20,16,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(139,38,53,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(44,95,138,0.04) 0%, transparent 60%);
+}
+
+/* HEADER */
+.header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px var(--shadow);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.header-brand {
+  padding: 16px 28px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.brand-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--paper);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav::-webkit-scrollbar { display: none; }
+
+nav button {
+  background: none;
+  border: none;
+  color: rgba(245,240,232,0.5);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+nav button:hover { color: var(--paper); }
+nav button.active { color: var(--paper); border-bottom-color: var(--accent); }
+
+.countdown-badge {
+  margin-left: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.countdown-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: rgba(245,240,232,0.4);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* MAIN */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* SECTION HEADER */
+.section-header {
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.section-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* CONCEPTS TAB */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.concept-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.concept-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--shadow); }
+
+.concept-card-header {
+  padding: 14px 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.concept-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.concept-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--muted);
+}
+
+.concept-card-body {
+  padding: 14px 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.2s;
+}
+
+.concept-card.open .concept-card-body { max-height: 600px; padding: 14px 16px; }
+
+.concept-term {
+  margin-bottom: 10px;
+}
+
+.concept-term-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.concept-term-def {
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.concept-term-ex {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* PRACTICE TAB */
+.quiz-container {
+  max-width: 680px;
+}
+
+.question-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin-bottom: 20px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.q-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.q-category {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(139,38,53,0.08);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.q-passage {
+  background: var(--cream);
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.q-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.answer-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answer-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.answer-btn:hover:not(:disabled) { background: var(--warm); border-color: var(--accent2); }
+.answer-btn.correct { background: rgba(34,139,34,0.1); border-color: #228b22; color: #1a5c1a; }
+.answer-btn.wrong { background: rgba(139,38,53,0.1); border-color: var(--accent); color: var(--accent); }
+
+.answer-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.answer-btn.correct .answer-letter { color: #228b22; }
+.answer-btn.wrong .answer-letter { color: var(--accent); }
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  display: none;
+}
+
+.feedback-box.show { display: block; }
+.feedback-box.correct { background: rgba(34,139,34,0.08); border: 1px solid rgba(34,139,34,0.3); color: #1a5c1a; }
+.feedback-box.wrong { background: rgba(139,38,53,0.08); border: 1px solid rgba(139,38,53,0.2); color: #6b1e28; }
+
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.quiz-score {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ESSAY TAB */
+.essay-container { max-width: 720px; }
+
+.essay-type-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.essay-type-btn {
+  flex: 1;
+  padding: 9px 8px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.essay-type-btn.active { background: var(--ink); color: var(--paper); }
+
+.prompt-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 6px var(--shadow);
+}
+
+.prompt-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.prompt-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.sources-toggle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--accent2);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sources-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  display: none;
+  color: var(--ink);
+}
+
+.sources-box.show { display: block; }
+
+.rubric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.rubric-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.rubric-item-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+
+.rubric-item-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.essay-area {
+  width: 100%;
+  min-height: 260px;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ink);
+  resize: vertical;
+  transition: border-color 0.2s;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.essay-area:focus { outline: none; border-color: var(--accent2); }
+
+.essay-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.word-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.btn-grade {
+  margin-left: auto;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 11px 28px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.btn-grade:hover { background: #6b1e28; transform: translateY(-1px); }
+.btn-grade:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.grade-result {
+  margin-top: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px var(--shadow);
+  display: none;
+}
+
+.grade-result.show { display: block; }
+
+.grade-header {
+  background: var(--ink);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.grade-score-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--paper);
+  line-height: 1;
+}
+
+.grade-score-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(245,240,232,0.5);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.grade-descriptor {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--paper);
+  opacity: 0.9;
+}
+
+.grade-body {
+  padding: 24px;
+}
+
+.grade-section {
+  margin-bottom: 16px;
+}
+
+.grade-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.grade-text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.grade-loading {
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.grade-loading.show { display: block; }
+
+/* DRILLS TAB */
+.drill-container { max-width: 720px; }
+
+.drill-setup {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 6px var(--shadow);
+}
+
+.drill-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.drill-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+.timer-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: -0.02em;
+  margin: 16px 0;
+  transition: color 0.3s;
+}
+
+.timer-display.warning { color: var(--accent); }
+
+.timer-bar {
+  height: 6px;
+  background: var(--cream);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: var(--accent2);
+  border-radius: 3px;
+  transition: width 1s linear, background 0.3s;
+}
+
+.timer-bar-fill.warning { background: var(--accent); }
+
+.drill-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 11px 28px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover { background: #333; }
+
+.btn-secondary {
+  background: none;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 11px 24px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { background: var(--cream); }
+
+.drill-passage-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 6px var(--shadow);
+  display: none;
+}
+
+.drill-passage-box.show { display: block; }
+
+.drill-passage-text {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 20px;
+  font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+
+.drill-question {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.drill-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.drill-textarea:focus { outline: none; border-color: var(--accent2); background: white; }
+
+/* GENERAL BUTTONS */
+.btn-next {
+  background: var(--accent2);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-next:hover { background: #1d4a6b; }
+
+/* PROGRESS BAR */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.progress-label { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--cream);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* LOADING DOTS */
+@keyframes dot { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+.loading-dots span { animation: dot 1.4s infinite; }
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-label">AP Exam Prep</div>
+      <div class="brand-title">English Language & Comp</div>
+    </div>
+    <nav>
+      <button class="active" onclick="switchTab('concepts', this)">Concepts</button>
+      <button onclick="switchTab('practice', this)">Practice Q's</button>
+      <button onclick="switchTab('essays', this)">Essays + AI Grading</button>
+      <button onclick="switchTab('drills', this)">Timed Drills</button>
+    </nav>
+    <div class="countdown-badge">
+      <div>
+        <div class="countdown-num" id="countdown-num">—</div>
+        <div class="countdown-label">days<br>to exam</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ===== CONCEPTS TAB ===== -->
+  <div class="tab-panel active" id="tab-concepts">
+    <div class="section-header">
+      <div class="section-title">Core Concepts</div>
+      <div class="section-sub">Tap any card to expand</div>
+    </div>
+
+    <div class="concept-grid">
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Rhetorical Appeals</div>
+          <span class="concept-tag">Rhetoric</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Ethos</div>
+            <div class="concept-term-def">Appeal to credibility or character. The author establishes trustworthiness.</div>
+            <div class="concept-term-ex">Ex: "As a physician with 20 years of experience, I can tell you..."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Pathos</div>
+            <div class="concept-term-def">Appeal to emotion. Moves the audience through feelings.</div>
+            <div class="concept-term-ex">Ex: Describing a child's suffering to argue for healthcare reform.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Logos</div>
+            <div class="concept-term-def">Appeal to logic and reason. Uses data, facts, statistics.</div>
+            <div class="concept-term-ex">Ex: "Studies show a 40% reduction in accidents after the policy."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Kairos</div>
+            <div class="concept-term-def">Appeal to timeliness — the argument is relevant to this exact moment.</div>
+            <div class="concept-term-ex">Ex: Arguing for climate action in the wake of a major hurricane.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">SOAPS(Tone)</div>
+          <span class="concept-tag">Analysis</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Subject</div>
+            <div class="concept-term-def">What is the text literally about? The general topic.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Occasion</div>
+            <div class="concept-term-def">The context — when/why was this written? What triggered it?</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Audience</div>
+            <div class="concept-term-def">Who is the intended reader? How does that shape the writing?</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Purpose</div>
+            <div class="concept-term-def">What does the author want to achieve? Persuade, inform, inspire?</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Speaker</div>
+            <div class="concept-term-def">Who is the narrator/author? What is their perspective and bias?</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Tone</div>
+            <div class="concept-term-def">The author's attitude toward the subject. Ironic, solemn, urgent, satirical?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Rhetorical Devices</div>
+          <span class="concept-tag">Style</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Anaphora</div>
+            <div class="concept-term-def">Repetition of a phrase at the beginning of successive clauses.</div>
+            <div class="concept-term-ex">"We shall fight on the beaches, we shall fight on the landing grounds..."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Antithesis</div>
+            <div class="concept-term-def">Contrasting ideas placed side by side in parallel structure.</div>
+            <div class="concept-term-ex">"It was the best of times, it was the worst of times."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Chiasmus</div>
+            <div class="concept-term-def">Reversed grammatical structure in successive clauses.</div>
+            <div class="concept-term-ex">"Ask not what your country can do for you — ask what you can do for your country."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Juxtaposition</div>
+            <div class="concept-term-def">Placing contrasting elements near each other to highlight differences.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Hypophora</div>
+            <div class="concept-term-def">Raising a question and immediately answering it yourself.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Epistrophe</div>
+            <div class="concept-term-def">Repetition at the END of successive clauses (opposite of anaphora).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Argument Structure</div>
+          <span class="concept-tag">Writing</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Claim (Thesis)</div>
+            <div class="concept-term-def">Your arguable position. Must be defensible, not just a fact.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Evidence</div>
+            <div class="concept-term-def">Specific support: quotes, data, examples, anecdotes from sources.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Commentary / Warrant</div>
+            <div class="concept-term-def">YOUR analysis explaining how the evidence supports the claim. This is what separates strong essays from weak ones.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Concession + Rebuttal</div>
+            <div class="concept-term-def">Acknowledging the opposing view, then explaining why your argument still holds. Shows sophistication.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Sophistication (Row C)</div>
+            <div class="concept-term-def">Earning the complexity point: putting your argument in a broader context, using irony/tension, or demonstrating nuance.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Syntax & Diction</div>
+          <span class="concept-tag">Style</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Syntax</div>
+            <div class="concept-term-def">Sentence structure. Short sentences = urgency/emphasis. Long sentences = complexity/accumulation.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Diction</div>
+            <div class="concept-term-def">Word choice. Formal vs. informal, Latinate vs. Anglo-Saxon, connotation vs. denotation.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Periodic Sentence</div>
+            <div class="concept-term-def">Main clause comes at the END, building suspense.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Cumulative Sentence</div>
+            <div class="concept-term-def">Main clause comes FIRST, followed by modifying phrases that add detail.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Asyndeton</div>
+            <div class="concept-term-def">Omitting conjunctions for speed/force: "I came, I saw, I conquered."</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Polysyndeton</div>
+            <div class="concept-term-def">Using many conjunctions for emphasis/accumulation: "and this and that and more..."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Figurative Language</div>
+          <span class="concept-tag">Style</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Metaphor / Simile</div>
+            <div class="concept-term-def">Direct comparison (metaphor) or comparison using like/as (simile).</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Personification</div>
+            <div class="concept-term-def">Attributing human qualities to non-human things.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Irony</div>
+            <div class="concept-term-def">Verbal: saying the opposite of what you mean. Situational: outcome opposite of what's expected. Dramatic: audience knows what character doesn't.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Allusion</div>
+            <div class="concept-term-def">Brief reference to a person, place, event, or work — assumes reader recognizes it.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Synecdoche / Metonymy</div>
+            <div class="concept-term-def">Part represents whole (synecdoche: "all hands on deck") or associated term (metonymy: "the White House announced").</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">AP Scoring Rubric (FRQ)</div>
+          <span class="concept-tag">Exam</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Row A — Thesis (0–1 pt)</div>
+            <div class="concept-term-def">Must make a defensible claim. Can't be a restatement of the prompt. Needs to be specific.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Row B — Evidence & Commentary (0–4 pts)</div>
+            <div class="concept-term-def">1pt: general evidence. 2pts: specific evidence. 3pts: evidence + adequate commentary. 4pts: evidence + thorough commentary explaining rhetorical choices and their effects.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Row C — Sophistication (0–1 pt)</div>
+            <div class="concept-term-def">Demonstrates nuance: situates argument in broader context, addresses complexity/tension, or uses rhetorical/stylistic choices effectively throughout. Hard to fake.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Score Map</div>
+            <div class="concept-term-def">6 = 5+1 (thesis + full evidence/commentary + sophistication). 5 = 4+1. 4 = 3+1 or 4. Aim for Row B max first.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" onclick="toggleCard(this)">
+        <div class="concept-card-header">
+          <div class="concept-card-title">Common Logical Fallacies</div>
+          <span class="concept-tag">Argument</span>
+        </div>
+        <div class="concept-card-body">
+          <div class="concept-term">
+            <div class="concept-term-name">Ad Hominem</div>
+            <div class="concept-term-def">Attacking the person making the argument, not the argument itself.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Straw Man</div>
+            <div class="concept-term-def">Misrepresenting an opponent's argument to make it easier to attack.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">False Dichotomy</div>
+            <div class="concept-term-def">Presenting only two options when more exist ("You're either with us or against us").</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Slippery Slope</div>
+            <div class="concept-term-def">Claiming one event will inevitably lead to extreme consequences without evidence.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Bandwagon / Ad Populum</div>
+            <div class="concept-term-def">Something is true/good because many people believe it.</div>
+          </div>
+          <div class="concept-term">
+            <div class="concept-term-name">Post Hoc</div>
+            <div class="concept-term-def">Assuming that because B followed A, A caused B.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== PRACTICE TAB ===== -->
+  <div class="tab-panel" id="tab-practice">
+    <div class="section-header">
+      <div class="section-title">Practice Questions</div>
+      <div class="section-sub">Multiple choice — rhetoric & language analysis</div>
+    </div>
+
+    <div class="quiz-container">
+      <div class="progress-row">
+        <div class="progress-label" id="q-progress-label">Question 1 of 10</div>
+        <div class="progress-bar"><div class="progress-fill" id="q-progress-fill" style="width:10%"></div></div>
+        <div class="quiz-score" id="quiz-score-display">Score: 0/0</div>
+      </div>
+      <div id="question-area"></div>
+      <div class="quiz-nav">
+        <button class="btn-next" id="btn-next-q" onclick="nextQuestion()" style="display:none">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ESSAYS TAB ===== -->
+  <div class="tab-panel" id="tab-essays">
+    <div class="section-header">
+      <div class="section-title">Essay Practice</div>
+      <div class="section-sub">Write your response — AI grades on the official 1–6 scale</div>
+    </div>
+
+    <div class="essay-container">
+      <div class="essay-type-tabs">
+        <button class="essay-type-btn active" onclick="switchEssayType('synthesis', this)">Synthesis</button>
+        <button class="essay-type-btn" onclick="switchEssayType('rhetorical', this)">Rhetorical Analysis</button>
+        <button class="essay-type-btn" onclick="switchEssayType('argument', this)">Argument</button>
+      </div>
+
+      <div id="essay-prompt-area"></div>
+
+      <div class="rubric-strip">
+        <div class="rubric-item">
+          <div class="rubric-item-title">Row A — Thesis</div>
+          <div class="rubric-item-desc">Defensible claim that responds to the prompt. 1 pt.</div>
+        </div>
+        <div class="rubric-item">
+          <div class="rubric-item-title">Row B — Evidence</div>
+          <div class="rubric-item-desc">Specific evidence + commentary on rhetorical choices. Up to 4 pts.</div>
+        </div>
+        <div class="rubric-item">
+          <div class="rubric-item-title">Row C — Sophistication</div>
+          <div class="rubric-item-desc">Nuance, complexity, or broader context. 1 pt.</div>
+        </div>
+      </div>
+
+      <textarea class="essay-area" id="essay-textarea" placeholder="Write your essay here. Aim for 3–5 paragraphs with a clear thesis, evidence with commentary, and a conclusion..."></textarea>
+
+      <div class="essay-footer">
+        <span class="word-count" id="essay-word-count">0 words</span>
+        <button class="btn-grade" id="btn-grade" onclick="gradeEssay()">Grade My Essay</button>
+      </div>
+
+      <div class="grade-loading" id="grade-loading">
+        <div class="loading-dots">Grading<span>.</span><span>.</span><span>.</span></div>
+        <div style="font-size:0.8rem;margin-top:6px;color:var(--muted)">Evaluating thesis, evidence, commentary, and sophistication</div>
+      </div>
+
+      <div class="grade-result" id="grade-result">
+        <div class="grade-header">
+          <div>
+            <div class="grade-score-big" id="grade-score-big">—</div>
+            <div class="grade-score-label">out of 6</div>
+          </div>
+          <div class="grade-descriptor" id="grade-descriptor"></div>
+        </div>
+        <div class="grade-body" id="grade-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRILLS TAB ===== -->
+  <div class="tab-panel" id="tab-drills">
+    <div class="section-header">
+      <div class="section-title">Timed Drills</div>
+      <div class="section-sub">Build speed and stamina under pressure</div>
+    </div>
+
+    <div class="drill-container">
+      <div class="drill-setup" id="drill-setup">
+        <div class="drill-title">Rhetorical Analysis Sprint</div>
+        <div class="drill-desc">Read a short passage and write a focused rhetorical analysis of ONE technique the author uses. You have 8 minutes — same pressure as the real exam. Focus on: identify the technique, quote it, analyze its effect on audience and purpose.</div>
+
+        <div class="timer-display" id="timer-display">8:00</div>
+        <div class="timer-bar"><div class="timer-bar-fill" id="timer-bar-fill" style="width:100%"></div></div>
+
+        <div class="drill-btns">
+          <button class="btn-primary" id="drill-start-btn" onclick="startDrill()">Start Drill</button>
+          <button class="btn-secondary" id="drill-reset-btn" onclick="resetDrill()" style="display:none">Reset</button>
+        </div>
+      </div>
+
+      <div class="drill-passage-box" id="drill-passage-box">
+        <div class="prompt-label">Passage — Read carefully</div>
+        <div class="drill-passage-text" id="drill-passage-text"></div>
+        <div class="drill-question" id="drill-question"></div>
+        <textarea class="drill-textarea" id="drill-textarea" placeholder="Identify a rhetorical technique, quote it from the passage, and analyze its effect on the audience and the author's purpose..."></textarea>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <button class="btn-grade" onclick="gradeDrill()" id="btn-grade-drill">Grade Response</button>
+          <span class="word-count" id="drill-word-count">0 words</span>
+        </div>
+        <div class="grade-loading" id="drill-grade-loading" style="margin-top:16px">
+          <div class="loading-dots">Grading<span>.</span><span>.</span><span>.</span></div>
+        </div>
+        <div class="grade-result" id="drill-grade-result" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== TAB SWITCHING =====
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== COUNTDOWN =====
+(function() {
+  const examDate = new Date(2026, 4, 6); // May 6 2026 — AP English Lang exam
+  const today = new Date(); today.setHours(0,0,0,0);
+  const days = Math.max(0, Math.round((examDate - today) / 86400000));
+  document.getElementById('countdown-num').textContent = days;
+})();
+
+// ===== CONCEPTS =====
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+// ===== PRACTICE Q's =====
+const questions = [
+  {
+    passage: "The woods are lovely, dark and deep, / But I have promises to keep, / And miles to go before I sleep.",
+    text: "In the lines above, the phrase 'miles to go before I sleep' primarily functions as:",
+    options: ["A literal description of the speaker's travel distance","An extended metaphor for life's remaining obligations","An example of hyperbole to exaggerate exhaustion","A simile comparing rest to death"],
+    correct: 1,
+    explanation: "The phrase operates on two levels — literal miles to travel and the metaphorical weight of unfulfilled responsibilities. This extended metaphor is the central rhetorical move of the poem. Answer B is correct."
+  },
+  {
+    passage: "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights.",
+    text: "The author's use of 'self-evident' primarily serves to:",
+    options: ["Acknowledge that the argument requires further proof","Make the claim appear beyond the need for debate or justification","Appeal to the emotions of colonial readers","Reference specific philosophical texts from the Enlightenment"],
+    correct: 1,
+    explanation: "'Self-evident' is a strategic rhetorical choice — by framing the truths as needing no proof, Jefferson bypasses logical challenge entirely. It's a form of assumed premise that strengthens the rhetorical position. Answer B is correct."
+  },
+  {
+    text: "An author who uses short, clipped sentences throughout a description of a battle scene is most likely trying to achieve:",
+    options: ["A meditative, reflective tone","A sense of chaos and rapid action","A formal, elevated register","An ironic distance from the events"],
+    correct: 1,
+    explanation: "Short syntax mimics the pace and fragmentation of battle — it denies the reader breathing room, creating urgency and mimicking the staccato reality of combat. Answer B is correct."
+  },
+  {
+    passage: "I am not an Athenian or a Greek, but a citizen of the world. — Socrates (attributed)",
+    text: "The rhetorical effect of Socrates' statement above is best described as:",
+    options: ["Establishing ethos by citing his Athenian education","Undermining his argument by rejecting local authority","Expanding his moral authority by transcending national identity","Using pathos to appeal to Greek nationalists"],
+    correct: 2,
+    explanation: "By refusing narrow national identity, Socrates elevates his ethical standing — he claims universal rather than provincial authority. This is a classic ethos-building move that paradoxically strengthens credibility. Answer C is correct."
+  },
+  {
+    text: "In an argument essay, 'concession and rebuttal' is most effective when it:",
+    options: ["Appears only in the introduction to frame the argument","Dismisses opposing views without engaging their strongest points","Acknowledges the merit of an opposing view before demonstrating why your position is stronger","Is reserved for the conclusion to show open-mindedness"],
+    correct: 2,
+    explanation: "Effective concession engages the strongest version of the opposing argument (steelmanning), then explains why your position still holds. This demonstrates intellectual honesty and earns the sophistication point. Answer C is correct."
+  },
+  {
+    passage: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender.",
+    text: "The dominant rhetorical device in this passage is:",
+    options: ["Chiasmus — reversed grammatical structure","Anaphora — repetition at the beginning of successive clauses","Epistrophe — repetition at the end of clauses","Antithesis — contrasting ideas in parallel structure"],
+    correct: 1,
+    explanation: "Churchill begins each clause with 'we shall fight,' which is the definition of anaphora — repetition at the beginning. The device creates momentum and emotional force, making surrender seem unthinkable. Answer B is correct."
+  },
+  {
+    text: "Which of the following thesis statements would receive the thesis point (Row A) on the AP rubric?",
+    options: [
+      "This essay will analyze the rhetorical devices in Martin Luther King Jr.'s speech.",
+      "Martin Luther King Jr. uses many techniques to persuade his audience.",
+      "Through strategic use of biblical allusion and anaphora, King positions the civil rights movement as a moral imperative that his audience cannot refuse.",
+      "Martin Luther King Jr. was a very effective speaker who used rhetoric well."
+    ],
+    correct: 2,
+    explanation: "Only option C makes a defensible, specific claim that goes beyond restating the prompt. It names specific techniques AND argues their effect. Options A and D are too vague; Option B doesn't make a real argument. Answer C is correct."
+  },
+  {
+    passage: "The pen is mightier than the sword.",
+    text: "This statement is an example of:",
+    options: ["Alliteration and metaphor","Metonymy — where associated objects stand in for larger concepts","Hyperbole and simile","Anaphora and personification"],
+    correct: 1,
+    explanation: "'Pen' stands for written words/intellectual power; 'sword' stands for military/physical force. When a part or associated object represents something larger, that's metonymy. Answer B is correct."
+  },
+  {
+    text: "A writer who uses Latinate diction (words derived from Latin, often polysyllabic) instead of simpler Anglo-Saxon words is most likely creating:",
+    options: ["A sense of urgency and directness","A formal, elevated, or distancing tone","An emotional, accessible appeal to a broad audience","A conversational register appropriate for young readers"],
+    correct: 1,
+    explanation: "Latinate words (commence, demonstrate, illuminate) create formality and elevation. Anglo-Saxon words (start, show, light) feel direct and immediate. The choice of Latinate diction typically signals a formal register and can create intellectual distance. Answer B is correct."
+  },
+  {
+    passage: "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+    text: "Lincoln's choice of 'four score and seven years ago' instead of 'eighty-seven years ago' primarily achieves:",
+    options: ["Greater mathematical precision for his audience","A biblical cadence that elevates the occasion to sacred significance","An ironic reference to the Declaration of Independence","An appeal to logos through specific historical data"],
+    correct: 1,
+    explanation: "'Score' (twenty years) is an archaic, biblical unit of time — think Psalms 90:10. Lincoln's choice deliberately echoes scripture, framing the founding of the nation and the Civil War dead in quasi-religious terms. The diction elevates the speech from political address to sacred ceremony. Answer B is correct."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const pct = ((currentQ + 1) / questions.length) * 100;
+  document.getElementById('q-progress-label').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  document.getElementById('q-progress-fill').style.width = pct + '%';
+  document.getElementById('quiz-score-display').textContent = `Score: ${score}/${currentQ}`;
+
+  let html = `<div class="question-card">
+    <div class="q-meta">
+      <span class="q-number">Q${String(currentQ + 1).padStart(2,'0')}</span>
+      <span class="q-category">Rhetoric & Analysis</span>
+    </div>`;
+
+  if (q.passage) {
+    html += `<div class="q-passage">${q.passage}</div>`;
+  }
+
+  html += `<div class="q-text">${q.text}</div>
+    <div class="answer-options" id="answer-options">`;
+
+  q.options.forEach((opt, i) => {
+    html += `<button class="answer-btn" onclick="selectAnswer(${i})" id="ans-${i}">
+      <span class="answer-letter">${String.fromCharCode(65+i)}.</span>
+      <span>${opt}</span>
+    </button>`;
+  });
+
+  html += `</div>
+    <div class="feedback-box" id="feedback-box"></div>
+  </div>`;
+
+  document.getElementById('question-area').innerHTML = html;
+  document.getElementById('btn-next-q').style.display = 'none';
+  answered = false;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-box');
+  if (idx === q.correct) {
+    score++;
+    btns[idx].classList.add('correct');
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = `✓ Correct! ${q.explanation}`;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    fb.className = 'feedback-box show wrong';
+    fb.innerHTML = `✗ Not quite. ${q.explanation}`;
+  }
+
+  document.getElementById('quiz-score-display').textContent = `Score: ${score}/${currentQ + 1}`;
+  document.getElementById('btn-next-q').style.display = currentQ < questions.length - 1 ? 'block' : 'none';
+
+  if (currentQ === questions.length - 1) {
+    setTimeout(() => {
+      document.getElementById('question-area').innerHTML += `
+        <div style="background:var(--ink);color:var(--paper);border-radius:10px;padding:24px;margin-top:16px;text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--paper)">${score}/${questions.length}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:rgba(245,240,232,0.5);text-transform:uppercase;margin-top:4px">Final Score</div>
+          <div style="margin-top:12px;font-size:0.9rem;color:rgba(245,240,232,0.8)">${score >= 8 ? 'Excellent work — strong rhetorical instincts.' : score >= 6 ? 'Good foundation. Review the concepts you missed.' : 'Keep practicing. Review the Concepts tab and try again.'}</div>
+          <button onclick="restartQuiz()" style="margin-top:16px;background:var(--accent);color:white;border:none;padding:10px 24px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer">Retake Quiz</button>
+        </div>`;
+    }, 500);
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0;
+  renderQuestion();
+}
+
+renderQuestion();
+
+// ===== ESSAYS =====
+const essayPromptPools = {
+  synthesis: [
+    {
+      label: "Synthesis Essay",
+      text: "Smartphones have become ubiquitous in American schools, with debates intensifying over their impact on learning, attention, and student wellbeing. Read the following sources carefully. Then write an essay that synthesizes at least three of the sources to develop a position on whether schools should ban smartphones during the school day.",
+      hasSources: true,
+      sources: `<strong>Source 1 (Research Study):</strong> A 2023 UNESCO report found that in countries with smartphone bans in schools, student performance on standardized tests improved by up to 6%, with the greatest gains among lower-performing students. The report noted that the presence of phones — even face-down — reduces cognitive capacity available for learning.<br><br>
+<strong>Source 2 (Educator Perspective):</strong> "The phone isn't the problem — we are. We've never taught students how to manage distraction because we've never had to. Banning phones is a bandage. Digital self-regulation is a life skill they'll need for the next 60 years of their working lives." — High school principal, 2024.<br><br>
+<strong>Source 3 (Student Mental Health):</strong> A 2022 study in JAMA Pediatrics linked constant social media access during school hours to increased anxiety among adolescents, with girls disproportionately affected. The authors suggested that school represents one of the few contexts where structural intervention is feasible.<br><br>
+<strong>Source 4 (Parent Survey):</strong> 78% of parents in a 2023 Pew Research survey said they wanted the ability to contact their child during the school day via phone. 42% cited school safety concerns as their primary reason. However, 61% also said they believed phones distract their children from learning.<br><br>
+<strong>Source 5 (Tech Industry):</strong> Apple's Screen Time data shows that the average teen spends 7+ hours per day on their phone, with much of this occurring in short, fragmented bursts. Neuroscientists have linked habitual phone-checking to reduced attention spans and impaired working memory consolidation.`
+    },
+    {
+      label: "Synthesis Essay",
+      text: "In recent years, many cities and states have debated whether to implement a universal basic income (UBI) — a regular cash payment given to all citizens regardless of employment status. Read the following sources carefully. Then write an essay that synthesizes at least three of the sources to develop a position on whether the United States should adopt a universal basic income.",
+      hasSources: true,
+      sources: `<strong>Source 1 (Economic Research):</strong> A 2021 Stanford study on a UBI pilot in Stockton, CA found that recipients who received $500/month showed higher rates of full-time employment than the control group after one year, and reported significantly lower anxiety and improved overall health outcomes.<br><br>
+<strong>Source 2 (Fiscal Concern):</strong> The Congressional Budget Office estimated that a UBI of $1,000/month for every American adult would cost approximately $3 trillion annually — nearly the entire current federal budget. Critics argue this would require either massive tax increases or cuts to existing safety net programs that serve the most vulnerable.<br><br>
+<strong>Source 3 (Automation Argument):</strong> Economists at MIT project that automation will displace 25% of current jobs by 2030, particularly in transportation, manufacturing, and food service. Proponents argue UBI would serve as a necessary buffer during the transition to an AI-driven economy.<br><br>
+<strong>Source 4 (Philosophical Perspective):</strong> "Freedom requires not just the absence of coercion but the presence of real alternatives. A person who must accept any job under any conditions to survive is not truly free." — Political philosopher Philip Pettit, 2019.<br><br>
+<strong>Source 5 (Work and Identity):</strong> A Gallup survey found that 87% of Americans derive significant personal identity and social connection from their work. Some sociologists warn that decoupling income from labor could erode civic participation and social cohesion, particularly in working-class communities.`
+    },
+    {
+      label: "Synthesis Essay",
+      text: "The question of how much privacy individuals should expect in public and digital spaces has grown increasingly urgent as surveillance technology expands. Read the following sources carefully. Then write an essay that synthesizes at least three of the sources to develop a position on the appropriate limits of surveillance in a democratic society.",
+      hasSources: true,
+      sources: `<strong>Source 1 (Security Argument):</strong> The FBI reports that facial recognition technology has contributed to solving over 1,000 criminal cases since 2019, including child trafficking and violent crime cases that would have otherwise gone cold. Law enforcement agencies argue these tools save lives that traditional investigative methods cannot.<br><br>
+<strong>Source 2 (Civil Liberties):</strong> The ACLU documented 26 cases between 2018–2023 in which innocent people — disproportionately Black men — were wrongfully arrested based on faulty facial recognition matches. In each case, individuals spent days to weeks in custody before the error was identified.<br><br>
+<strong>Source 3 (Legal Framework):</strong> The Fourth Amendment protects against "unreasonable searches," but courts have historically held that individuals have no expectation of privacy in public spaces. Legal scholars debate whether digital aggregation of public data — tracking someone's movements across months — constitutes a new kind of privacy violation.<br><br>
+<strong>Source 4 (International Comparison):</strong> The European Union's GDPR places strict limits on biometric data collection, requiring explicit consent. EU officials report minimal impact on crime rates compared to the US, while surveys show significantly higher public trust in government institutions.<br><br>
+<strong>Source 5 (Chilling Effects):</strong> A 2022 Yale study found that individuals who were informed they were being monitored significantly reduced participation in protests, religious gatherings, and political meetings — even when their activities were entirely legal. Researchers termed this the "participation chilling effect."`
+    },
+    {
+      label: "Synthesis Essay",
+      text: "College athletic programs generate billions of dollars annually, yet for most of the twentieth century, student athletes were prohibited from receiving direct compensation. Read the following sources carefully. Then write an essay that synthesizes at least three of the sources to develop a position on whether college athletes should be paid.",
+      hasSources: true,
+      sources: `<strong>Source 1 (Revenue Data):</strong> The NCAA generated $1.16 billion in revenue in 2022, with top football programs generating over $100 million each. Head coaches at Power Five schools earn an average of $4.5 million annually, while the athletes generating that revenue historically received scholarships worth $30,000–$60,000/year.<br><br>
+<strong>Source 2 (NIL Reform):</strong> Since the 2021 Supreme Court ruling allowing Name, Image, and Likeness (NIL) deals, the top 1% of college athletes have earned millions in endorsements, while the median NIL deal is worth approximately $500. Critics argue the current system has created a new inequality among athletes rather than solving compensation problems.<br><br>
+<strong>Source 3 (Student-Athlete Perspective):</strong> "I practice 40 hours a week, travel on weekends, and manage a full course load. My scholarship covers tuition but not food, rent, or the phone I need to stay in contact with coaches. I am, functionally, a professional athlete who is also a student." — Division I basketball player, 2023.<br><br>
+<strong>Source 4 (Academic Mission):</strong> University presidents argue that paying athletes as employees would fundamentally alter the educational mission of universities, create Title IX complications, and effectively transform athletic departments into minor professional leagues, blurring the line between higher education and entertainment.<br><br>
+<strong>Source 5 (Scholarship as Compensation):</strong> A full athletic scholarship to a Power Five university is valued at $200,000–$300,000 over four years. Economists note that this represents significant human capital investment, and that the majority of college athletes — in non-revenue sports — would see no additional compensation under a pay model.`
+    }
+  ],
+
+  rhetorical: [
+    {
+      label: "Rhetorical Analysis",
+      text: "Read the following excerpt carefully. Then write an essay that analyzes the rhetorical choices Frederick Douglass makes to achieve his purpose. Your essay should not simply identify rhetorical devices but should explain how those choices work together to advance Douglass's argument.",
+      hasSources: true,
+      sourceLabel: "Passage",
+      sources: `<em>From "What to the Slave Is the Fourth of July?" — Frederick Douglass, 1852</em><br><br>
+"Fellow citizens, pardon me, allow me to ask, why am I called upon to speak here today? What have I, or those I represent, to do with your national independence? Are the great principles of political freedom and of natural justice, embodied in that Declaration of Independence, extended to us? And am I, therefore, called upon to bring our humble offering to the national altar, and to confess the benefits and express devout gratitude for the blessings resulting from your independence to us?<br><br>
+I am not included within the pale of this glorious anniversary! Your high independence only reveals the immeasurable distance between us. The blessings in which you, this day, rejoice, are not enjoyed in common. The rich inheritance of justice, liberty, prosperity and independence, bequeathed by your fathers, is shared by you, not by me. The sunlight that brought life and healing to you has brought stripes and death to me. This Fourth July is yours, not mine. You may rejoice, I must mourn. To drag a man in fetters into the grand illuminated temple of liberty, and call upon him to join you in joyous anthems, were inhuman mockery and sacrilegious irony."`
+    },
+    {
+      label: "Rhetorical Analysis",
+      text: "Read the following excerpt carefully. Then write an essay that analyzes the rhetorical choices Sojourner Truth makes to achieve her purpose. Your essay should not simply identify rhetorical devices but should explain how those choices work together to build her argument.",
+      hasSources: true,
+      sourceLabel: "Passage",
+      sources: `<em>From "Ain't I a Woman?" — Sojourner Truth, 1851 (as recorded by Frances Gage)</em><br><br>
+"Well, children, where there is so much racket there must be something out of kilter. I think that 'twixt the negroes of the South and the women at the North, all talking about rights, the white men will be in a fix pretty soon. But what's all this here talking about?<br><br>
+That man over there says that women need to be helped into carriages, and lifted over ditches, and to have the best place everywhere. Nobody ever helps me into carriages, or over mud-puddles, or gives me any best place! And ain't I a woman? Look at me! Look at my arm! I have ploughed and planted, and gathered into barns, and no man could head me! And ain't I a woman? I could work as much and eat as much as a man — when I could get it — and bear the lash as well! And ain't I a woman? I have borne thirteen children, and seen most all sold off to slavery, and when I cried out with my mother's grief, none but Jesus heard me! And ain't I a woman?"`
+    },
+    {
+      label: "Rhetorical Analysis",
+      text: "Read the following excerpt carefully. Then write an essay that analyzes the rhetorical choices Abraham Lincoln makes to achieve his purpose in this address. Your essay should explain how his specific choices of language, structure, and appeal advance the argument he is making to his audience.",
+      hasSources: true,
+      sourceLabel: "Passage",
+      sources: `<em>From the Second Inaugural Address — Abraham Lincoln, March 4, 1865</em><br><br>
+"Neither party expected for the war the magnitude or the duration which it has already attained. Neither anticipated that the cause of the conflict might cease with, or even before, the conflict itself should cease. Each looked for an easier triumph, and a result less fundamental and astounding. Both read the same Bible and pray to the same God, and each invokes His aid against the other. It may seem strange that any men should dare to ask a just God's assistance in wringing their bread from the sweat of other men's faces, but let us judge not, that we be not judged.<br><br>
+With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in, to bind up the nation's wounds, to care for him who shall have borne the battle and for his widow and his orphan, to do all which may achieve and cherish a just and lasting peace among ourselves and with all nations."`
+    },
+    {
+      label: "Rhetorical Analysis",
+      text: "Read the following excerpt carefully. Then write an essay that analyzes the rhetorical choices Rachel Carson makes to achieve her purpose. Your essay should not simply list devices but should explain how Carson's rhetorical strategies work together to persuade her intended audience.",
+      hasSources: true,
+      sourceLabel: "Passage",
+      sources: `<em>From Silent Spring — Rachel Carson, 1962</em><br><br>
+"There was once a town in the heart of America where all life seemed to live in harmony with its surroundings. The town lay in the midst of a checkerboard of prosperous farms, with fields of grain and hillsides of orchards where, in spring, white clouds of bloom drifted above the green fields. In autumn, oak and maple and birch set up a blaze of color that flamed and flickered across a backdrop of pines. Then foxes barked in the hills and deer silently crossed the fields, half hidden in the mists of the fall mornings.<br><br>
+Then a strange blight crept over the area and everything began to change. Some evil spell had settled on the community: mysterious maladies swept the flocks of chickens; the cattle and sheep sickened and died. Everywhere was a shadow of death. The farmers spoke of much illness among their families. In the town the doctors had become more and more puzzled by new kinds of sickness appearing among their patients. There had been several sudden and unexplained deaths, not only among adults but even among children, who would be stricken suddenly while at play and die within a few hours.<br><br>
+No witchcraft, no enemy action had silenced the rebirth of new life in this stricken world. The people had done it themselves."`
+    }
+  ],
+
+  argument: [
+    {
+      label: "Argument Essay",
+      text: "In his 1987 commencement address, author Saul Bellow argued: 'A great deal of intelligence can be invested in ignorance when the need for illusion is deep.' Write an essay that argues your position on the extent to which Bellow's claim is valid. Use evidence from your reading, observation, or experience to support your argument.",
+      hasSources: false
+    },
+    {
+      label: "Argument Essay",
+      text: "Journalist Fareed Zakaria has written: 'The purpose of education is not to fill a bucket but to light a fire.' Write an essay that argues your position on what the primary purpose of education should be in the 21st century. Use evidence from your reading, observation, or experience to develop and support your argument.",
+      hasSources: false
+    },
+    {
+      label: "Argument Essay",
+      text: "Philosopher Hannah Arendt observed: 'The most radical revolutionary will become a conservative on the day after the revolution.' Write an essay that argues your position on the relationship between idealism and the practical demands of creating lasting change. Use evidence from your reading, observation, or experience to support your argument.",
+      hasSources: false
+    },
+    {
+      label: "Argument Essay",
+      text: "Writer David Foster Wallace once said: 'The really important kind of freedom involves attention, and awareness, and discipline, and effort, and being able truly to care about other people and to sacrifice for them, over and over, in myriad petty little unsexy ways, every day.' Write an essay that argues your position on what it means to be truly free. Use evidence from your reading, observation, or experience to support your argument.",
+      hasSources: false
+    },
+    {
+      label: "Argument Essay",
+      text: "Historian Yuval Noah Harari has argued: 'In a world flooded with irrelevant information, clarity is power.' Write an essay that argues your position on the challenges of forming well-reasoned beliefs in the modern information environment. Use evidence from your reading, observation, or experience to develop and support your argument.",
+      hasSources: false
+    }
+  ]
+};
+
+// Track current prompt index per type
+const promptIndices = { synthesis: 0, rhetorical: 0, argument: 0 };
+let currentEssayType = 'synthesis';
+
+function getCurrentPrompt() {
+  return essayPromptPools[currentEssayType][promptIndices[currentEssayType]];
+}
+
+function newEssayPrompt() {
+  const pool = essayPromptPools[currentEssayType];
+  promptIndices[currentEssayType] = (promptIndices[currentEssayType] + 1) % pool.length;
+  renderEssayPrompt();
+  document.getElementById('essay-textarea').value = '';
+  document.getElementById('essay-word-count').textContent = '0 words';
+  document.getElementById('grade-result').classList.remove('show');
+  document.getElementById('grade-loading').classList.remove('show');
+}
+
+function switchEssayType(type, btn) {
+  currentEssayType = type;
+  document.querySelectorAll('.essay-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEssayPrompt();
+  document.getElementById('essay-textarea').value = '';
+  document.getElementById('essay-word-count').textContent = '0 words';
+  document.getElementById('grade-result').classList.remove('show');
+  document.getElementById('grade-loading').classList.remove('show');
+}
+
+function renderEssayPrompt() {
+  const p = getCurrentPrompt();
+  const pool = essayPromptPools[currentEssayType];
+  const idx = promptIndices[currentEssayType];
+  let html = `<div class="prompt-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="prompt-label">${p.label} Prompt ${idx + 1} of ${pool.length}</div>
+      <button onclick="newEssayPrompt()" style="background:none;border:1px solid var(--border);border-radius:5px;padding:5px 12px;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:500;color:var(--accent2);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='none'">↻ New Prompt</button>
+    </div>
+    <div class="prompt-text">${p.text}</div>`;
+  if (p.hasSources) {
+    html += `<button class="sources-toggle" onclick="toggleSources(this)">▸ Show ${p.sourceLabel || 'Sources'}</button>
+    <div class="sources-box" id="sources-box">${p.sources}</div>`;
+  }
+  html += `</div>`;
+  document.getElementById('essay-prompt-area').innerHTML = html;
+}
+
+function toggleSources(btn) {
+  const box = document.getElementById('sources-box');
+  box.classList.toggle('show');
+  btn.textContent = box.classList.contains('show') ? '▾ Hide Sources' : '▸ Show Sources';
+}
+
+document.getElementById('essay-textarea').addEventListener('input', function() {
+  const words = this.value.trim() ? this.value.trim().split(/\s+/).length : 0;
+  document.getElementById('essay-word-count').textContent = words + ' words';
+});
+
+renderEssayPrompt();
+
+async function gradeEssay() {
+  const essay = document.getElementById('essay-textarea').value.trim();
+  if (essay.split(/\s+/).length < 50) {
+    alert('Please write at least 50 words before submitting for grading.');
+    return;
+  }
+
+  const p = getCurrentPrompt();
+  document.getElementById('btn-grade').disabled = true;
+  document.getElementById('grade-loading').classList.add('show');
+  document.getElementById('grade-result').classList.remove('show');
+
+  const systemPrompt = `You are an experienced AP English Language and Composition exam reader and grader. You score student essays on the official AP rubric:
+
+Row A (Thesis): 0 or 1 point
+- 0: No defensible thesis, or thesis merely restates the prompt
+- 1: Presents a defensible thesis that makes a claim responding to the prompt
+
+Row B (Evidence and Commentary): 0–4 points
+- 0: Simply restates thesis, or no evidence
+- 1: Provides evidence, but only as broad generalizations
+- 2: Provides specific evidence relevant to the topic
+- 3: Provides specific evidence AND explains how it supports the thesis (adequate commentary)
+- 4: Provides specific evidence AND thorough commentary explaining how the rhetorical choices contribute to the author's argument/purpose (or, for argument essays, how the evidence supports the claim)
+
+Row C (Sophistication): 0 or 1 point
+- 0: Does not meet criteria
+- 1: Demonstrates sophistication of thought: situates argument in broader context, addresses complexity/tension, or uses consistent and effective rhetorical/stylistic choices
+
+Total score = Row A + Row B + Row C (maximum 6)
+
+Score descriptors:
+6 = Exceptional
+5 = Strong
+4 = Adequate
+3 = Developing
+2 = Limited
+1 = Minimal
+
+Respond ONLY in this exact JSON format, no markdown, no preamble:
+{
+  "score": <number 1-6>,
+  "descriptor": "<one word>",
+  "rowA": <0 or 1>,
+  "rowB": <0-4>,
+  "rowC": <0 or 1>,
+  "thesis_feedback": "<1-2 sentences on the thesis>",
+  "evidence_feedback": "<2-3 sentences on evidence and commentary>",
+  "sophistication_feedback": "<1-2 sentences on sophistication>",
+  "priority_improvement": "<The single most important thing to improve — 1-2 sentences, specific and actionable>"
+}`;
+
+  const userMessage = `Essay Type: ${p.label}
+Prompt: ${p.text}
+Student Essay:
+${essay}`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: userMessage }]
+      })
+    });
+
+    const data = await response.json();
+    const raw = data.content.map(c => c.text || '').join('');
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const result = JSON.parse(clean);
+
+    document.getElementById('grade-loading').classList.remove('show');
+    document.getElementById('btn-grade').disabled = false;
+
+    const scoreColors = { 6:'#228b22', 5:'#2c7a2c', 4:'#2c5f8a', 3:'#b8860b', 2:'#c9450a', 1:'#8b2635' };
+    const col = scoreColors[result.score] || '#333';
+
+    document.getElementById('grade-score-big').textContent = result.score;
+    document.getElementById('grade-score-big').style.color = col;
+    document.getElementById('grade-descriptor').textContent = result.descriptor;
+
+    document.getElementById('grade-body').innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
+        <div style="text-align:center;background:var(--cream);border-radius:6px;padding:10px">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900">${result.rowA}/1</div>
+          <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Thesis</div>
+        </div>
+        <div style="text-align:center;background:var(--cream);border-radius:6px;padding:10px">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900">${result.rowB}/4</div>
+          <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Evidence</div>
+        </div>
+        <div style="text-align:center;background:var(--cream);border-radius:6px;padding:10px">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900">${result.rowC}/1</div>
+          <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Sophistication</div>
+        </div>
+      </div>
+      <div class="grade-section">
+        <div class="grade-section-title">Thesis (Row A)</div>
+        <div class="grade-text">${result.thesis_feedback}</div>
+      </div>
+      <div class="grade-section">
+        <div class="grade-section-title">Evidence & Commentary (Row B)</div>
+        <div class="grade-text">${result.evidence_feedback}</div>
+      </div>
+      <div class="grade-section">
+        <div class="grade-section-title">Sophistication (Row C)</div>
+        <div class="grade-text">${result.sophistication_feedback}</div>
+      </div>
+      <div class="grade-section" style="background:rgba(139,38,53,0.06);border-radius:6px;padding:14px;border-left:3px solid var(--accent)">
+        <div class="grade-section-title">Priority: What to Improve Next</div>
+        <div class="grade-text">${result.priority_improvement}</div>
+      </div>`;
+
+    document.getElementById('grade-result').classList.add('show');
+
+  } catch (err) {
+    document.getElementById('grade-loading').classList.remove('show');
+    document.getElementById('btn-grade').disabled = false;
+    document.getElementById('grade-body').innerHTML = `<div style="color:var(--accent);padding:16px">Unable to grade at this moment. Please try again.</div>`;
+    document.getElementById('grade-result').classList.add('show');
+  }
+}
+
+// ===== DRILLS =====
+const drillPassages = [
+  {
+    text: "I have a dream that one day this nation will rise up and live out the true meaning of its creed: 'We hold these truths to be self-evident, that all men are created equal.' I have a dream that one day on the red hills of Georgia, the sons of former slaves and the sons of former slave owners will be able to sit down together at the table of brotherhood. I have a dream that one day even the state of Mississippi, a state sweltering with the heat of injustice, sweltering with the heat of oppression, will be transformed into an oasis of freedom and justice.",
+    question: "In the passage above, identify ONE specific rhetorical device, quote a specific example of it from the passage, and write a focused analysis of how that device advances King's purpose and affects his audience. Focus your response on one technique done well rather than listing many."
+  },
+  {
+    text: "There are known knowns; there are things we know we know. We also know there are known unknowns; that is to say we know there are some things we do not know. But there are also unknown unknowns — the ones we don't know we don't know. And if one looks throughout the history of our country and other free countries, it is the latter category that tends to be the difficult one.",
+    question: "Analyze the rhetorical effect of Rumsfeld's unusual syntactical structure and repetition in this passage. How does the way he constructs his sentences contribute to (or undermine) his credibility and purpose?"
+  },
+  {
+    text: "In the beginning was the Word, and the Word was with God, and the Word was God. He was in the beginning with God. All things were made through him, and without him was not any thing made that was made. In him was life, and the life was the light of men. The light shines in the darkness, and the darkness has not overcome it.",
+    question: "Identify the dominant structural device in this passage and analyze how it creates meaning and emotional effect. How does the syntax itself — not just the content — contribute to the passage's rhetorical power?"
+  }
+];
+
+let drillTimer = null;
+let drillSecondsLeft = 480;
+let drillStarted = false;
+let currentDrillIdx = Math.floor(Math.random() * drillPassages.length);
+
+function updateTimerDisplay() {
+  const m = Math.floor(drillSecondsLeft / 60);
+  const s = drillSecondsLeft % 60;
+  const display = `${m}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timer-display').textContent = display;
+  const pct = (drillSecondsLeft / 480) * 100;
+  document.getElementById('timer-bar-fill').style.width = pct + '%';
+
+  const warning = drillSecondsLeft <= 120;
+  document.getElementById('timer-display').className = 'timer-display' + (warning ? ' warning' : '');
+  document.getElementById('timer-bar-fill').className = 'timer-bar-fill' + (warning ? ' warning' : '');
+}
+
+function startDrill() {
+  const passage = drillPassages[currentDrillIdx];
+  document.getElementById('drill-passage-text').innerHTML = `"${passage.text}"`;
+  document.getElementById('drill-question').textContent = passage.question;
+  document.getElementById('drill-passage-box').classList.add('show');
+  document.getElementById('drill-start-btn').style.display = 'none';
+  document.getElementById('drill-reset-btn').style.display = 'block';
+  document.getElementById('drill-grade-result').innerHTML = '';
+  document.getElementById('drill-grade-result').className = '';
+
+  drillTimer = setInterval(() => {
+    drillSecondsLeft--;
+    updateTimerDisplay();
+    if (drillSecondsLeft <= 0) {
+      clearInterval(drillTimer);
+      document.getElementById('timer-display').textContent = "TIME";
+      document.getElementById('timer-display').style.color = 'var(--accent)';
+    }
+  }, 1000);
+}
+
+function resetDrill() {
+  clearInterval(drillTimer);
+  drillSecondsLeft = 480;
+  updateTimerDisplay();
+  document.getElementById('timer-display').style.color = '';
+  document.getElementById('drill-passage-box').classList.remove('show');
+  document.getElementById('drill-start-btn').style.display = 'block';
+  document.getElementById('drill-reset-btn').style.display = 'none';
+  document.getElementById('drill-textarea').value = '';
+  document.getElementById('drill-word-count').textContent = '0 words';
+  currentDrillIdx = (currentDrillIdx + 1) % drillPassages.length;
+}
+
+document.getElementById('drill-textarea').addEventListener('input', function() {
+  const words = this.value.trim() ? this.value.trim().split(/\s+/).length : 0;
+  document.getElementById('drill-word-count').textContent = words + ' words';
+});
+
+async function gradeDrill() {
+  const text = document.getElementById('drill-textarea').value.trim();
+  if (!text || text.split(/\s+/).length < 20) {
+    alert('Write at least a few sentences before grading.');
+    return;
+  }
+
+  const passage = drillPassages[currentDrillIdx];
+  document.getElementById('btn-grade-drill').disabled = true;
+  document.getElementById('drill-grade-loading').classList.add('show');
+
+  const systemPrompt = `You are an AP English Language exam reader. Score the following short rhetorical analysis response on a 1–6 scale. The student had 8 minutes and was asked to focus on ONE technique.
+
+Be encouraging but honest. Focus on: (1) Did they identify a real technique? (2) Did they quote specifically? (3) Did they analyze effect on audience/purpose — not just label the device?
+
+Respond ONLY in this JSON (no markdown):
+{
+  "score": <1-6>,
+  "strength": "<what they did well in 1-2 sentences>",
+  "improve": "<one specific, actionable improvement for next time>",
+  "model_phrase": "<write one sentence of model commentary — show them what strong analysis sounds like for this passage>"
+}`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 600,
+        system: systemPrompt,
+        messages: [{ role: "user", content: `Passage: "${passage.text}"\n\nStudent response: ${text}` }]
+      })
+    });
+
+    const data = await response.json();
+    const raw = data.content.map(c => c.text || '').join('');
+    const result = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+    document.getElementById('drill-grade-loading').classList.remove('show');
+    document.getElementById('btn-grade-drill').disabled = false;
+
+    const el = document.getElementById('drill-grade-result');
+    el.className = 'grade-result show';
+    el.innerHTML = `
+      <div class="grade-header">
+        <div>
+          <div class="grade-score-big">${result.score}</div>
+          <div class="grade-score-label">out of 6</div>
+        </div>
+      </div>
+      <div class="grade-body">
+        <div class="grade-section">
+          <div class="grade-section-title">What worked</div>
+          <div class="grade-text">${result.strength}</div>
+        </div>
+        <div class="grade-section">
+          <div class="grade-section-title">Next time</div>
+          <div class="grade-text">${result.improve}</div>
+        </div>
+        <div class="grade-section" style="background:rgba(44,95,138,0.06);border-radius:6px;padding:14px;border-left:3px solid var(--accent2)">
+          <div class="grade-section-title" style="color:var(--accent2)">Model commentary phrase</div>
+          <div class="grade-text" style="font-style:italic">"${result.model_phrase}"</div>
+        </div>
+      </div>`;
+
+  } catch (err) {
+    document.getElementById('drill-grade-loading').classList.remove('show');
+    document.getElementById('btn-grade-drill').disabled = false;
+    document.getElementById('drill-grade-result').innerHTML = '<div style="padding:16px;color:var(--accent)">Grading unavailable. Try again.</div>';
+    document.getElementById('drill-grade-result').className = 'grade-result show';
+  }
+}
+</script>
+</body>
+</html>
